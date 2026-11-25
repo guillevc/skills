@@ -24,12 +24,21 @@
       "name": "xcode-skills",
       "skills": [
         "./skills/xcode-skills/adopt-c-bounds-safety",
+        "./skills/xcode-skills/app-intents-specialist",
+        "./skills/xcode-skills/app-intents-whats-new-27",
+        "./skills/xcode-skills/app-resizability",
         "./skills/xcode-skills/audit-xcode-security-settings",
+        "./skills/xcode-skills/building-document-based-swiftui-applications",
         "./skills/xcode-skills/device-interaction",
+        "./skills/xcode-skills/foundation-models-specialist",
+        "./skills/xcode-skills/macos-touch-gestures",
         "./skills/xcode-skills/modernize-tests",
+        "./skills/xcode-skills/siri-app-integration",
+        "./skills/xcode-skills/siri-evaluations",
         "./skills/xcode-skills/swiftui-specialist",
         "./skills/xcode-skills/swiftui-whats-new-27",
-        "./skills/xcode-skills/uikit-app-modernization"
+        "./skills/xcode-skills/uikit-app-modernization",
+        "./skills/xcode-skills/xctrace"
       ]
     }
   ]

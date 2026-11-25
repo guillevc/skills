@@ -52,7 +52,7 @@ if [ -z "$XCODE" ] || [ ! -d "$XCODE" ]; then
   echo "  $0 /Applications/Xcode.app" >&2
   exit 1
 fi
-XCODE="$(cd "$XCODE" && pwd)"
+XCODE="$(cd "$XCODE" && pwd -P)"
 
 MCPBRIDGE="$XCODE/Contents/Developer/usr/bin/mcpbridge"
 if [ ! -x "$MCPBRIDGE" ]; then
