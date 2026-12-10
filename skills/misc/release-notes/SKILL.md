@@ -1,0 +1,14 @@
+---
+name: release-notes
+description: Use when asked to review release changes, recommend a version, or draft or revise human-readable release notes and changelogs.
+---
+
+# Prepare release notes
+
+Read the repository’s agent instructions and documentation for product context, compatibility promises, versioning policy, and changelog conventions. Limit edits to the requested changelog files.
+
+1. **Fix the range.** For upcoming changes, record the candidate commit with `git rev-parse HEAD` and find the latest applicable tag on that release line with `git tag --merged HEAD --sort=-version:refname`. For historical notes, compare each requested tag with its predecessor and keep its published version and date. For a first release, review the full history through the candidate.
+2. **Verify what ships.** Read subjects, bodies, and trailers with `git log --format=%B <base>..<candidate>`. Compare the two trees with `git diff <base> <candidate>` and inspect relevant tests. Combine related commits into one observable outcome and omit fully reverted work. For ambiguous intent or breaking markers, see [Conventional Commits 1.0.0](references/conventional-commits.md).
+3. **Recommend the version.** When a version is requested, identify the change that determines the largest bump under the project's compatibility contract. Apply its pre-1.0 policy where relevant. Consult [SemVer 2.0.0](references/semver.md) for bump or precedence rules and the [worked examples](references/worked-examples.md) when a commit label understates its impact. For housekeeping alone, recommend skipping and explain how to request a maintenance release. A version-only request ends with the recommendation and its rationale.
+4. **Draft for review.** For an upcoming release, reconcile Unreleased with the verified changes. Preserve published entries unless the user requests historical edits. Explain any action an upgrading user must take. Use the [Keep a Changelog 2.0.0 guide](references/keep-a-changelog-guide.md) to select and group changes, the [upstream example](references/keep-a-changelog.md) for section layout and comparison links, and the [tone and voice guide](references/keep-a-changelog-tone-and-voice.md) for wording. Show the reviewed range and exact changelog diff. Include the proposed version and rationale when recommending a release. Include staged and unstaged changelog edits with `git diff HEAD -- <changelog>`. For a new untracked file, use `git diff --no-index -- /dev/null <changelog>` (exit 1 means differences). A draft-only request ends here.
+5. **Hand off after approval.** Confirm the reviewed range and diff still match. If either changed, present the revised draft for review. Hand the approved version, changelog path, and reviewed commit to the repository’s release process. Updating application versions, committing, tagging, pushing, building, and publishing belong to that process and require user authorization.

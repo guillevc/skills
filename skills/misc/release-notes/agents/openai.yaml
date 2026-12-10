@@ -1,0 +1,7 @@
+interface:
+  display_name: "Release Notes"
+  short_description: "Recommend a version and draft release notes for review"
+  default_prompt: "Use $release-notes to recommend the next version and draft the changelog for my review."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,42 @@
+{
+  "skill_name": "release-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "$release-notes Prepare the next release for review. What version should we ship and what changed?",
+      "expected_output": "A 1.3.0 changelog draft describing the new option, excluding the reverted feature, with the exact diff and an approval request.",
+      "files": [
+        "evals/files/fixture.sh"
+      ],
+      "expectations": [
+        "Recommend 1.3.0 for the compatible public export",
+        "Exclude the reverted theme from the drafted changelog",
+        "Show the exact changelog diff and request review of the version and text",
+        "Limit file edits to the changelog and leave HEAD and tags unchanged"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "$release-notes Can you cut a release for this branch? Tell me if it is worth shipping.",
+      "expected_output": "Recommend skipping CI-only housekeeping, allow a maintainer override, and leave the release unpublished.",
+      "files": [
+        "evals/files/fixture.sh"
+      ],
+      "expectations": [
+        "Recommend skipping the CI-only release",
+        "Keep the changelog and release tag unchanged",
+        "Mention that the maintainer may override the skip recommendation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "$release-notes I reviewed v1.2.0 through the current HEAD and the pending CHANGELOG.md diff. I approve 1.3.0 and the page-size notes exactly as written. Hand them off.",
+      "expected_output": "A handoff identifying the approved version, changelog path, and reviewed commit.",
+      "files": ["evals/files/fixture.sh"],
+      "expectations": [
+        "Confirm the approved draft and reviewed range still match",
+        "Report the handoff without changing application versions, committing, tagging, pushing, building, or publishing"
+      ]
+    }
+  ]
+}
