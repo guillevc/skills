@@ -24,18 +24,6 @@ npx skills add guillevc/skills --skill release-notes
 | `release-notes`    | Review a release range, recommend a version, and draft release notes for review. |
 | `test-doubles`     | Identify, classify, design, and create test doubles using Martin Fowler's taxonomy (Dummy, Fake, Stub, Spy, Mock). Language-agnostic — helps choose the right type, refactor brittle tests, and understand state vs behavior verification. |
 
-### living-spec
-
-Keep a living spec (ADRs + glossary) in sync with code. See [skills/living-spec/README.md](skills/living-spec/README.md).
-
-| Skill        | Description                                                                                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `init-spec`  | Bootstrap a living spec on an existing codebase by extracting the terms and decisions already baked into the code. Run once when adopting living-spec. |
-| `develop`    | Take a unit of work from fuzzy idea to shipped on one loop: interrogate the plan, build against the spec, freeze proven decisions, verify, optionally commit/PR. |
-| `audit`      | Audit code against the living spec and let the human resolve each contradiction. Reports drift; never auto-fixes.                                       |
-| `record`     | Write a resolved fact (a glossary term or an ADR) into the living spec and keep it coherent. Drafts for human ratification.                            |
-| `reconcile`  | Sweep the whole living spec against the whole codebase to catch drift after out-of-band changes. The human-triggered global pass.                       |
-
 ## License
 
 MIT
